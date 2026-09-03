@@ -105,15 +105,17 @@ def test_resolve_window_rolling_cutoff_uses_window_months(tmp_path):
     assert cutoff == expected
 
 
-def test_resolve_window_label_contains_set_codes(tmp_path):
+def test_resolve_window_label_contains_set_names(tmp_path):
+    """Label uses human-readable set names (not raw codes) for display."""
     bulk = _write_bulk(tmp_path, [
         _expansion("Card A", "AAA", "Set A", "2026-03-01"),
         _expansion("Card B", "BBB", "Set B", "2026-01-01"),
     ])
     svc = UpgradeSuggestionsService(bulk_data_path=bulk)
     codes, _, label = svc.resolve_new_card_window(today=TODAY)
-    for sc in codes:
-        assert sc in label
+    assert codes  # sanity: codes were resolved
+    assert "Set A" in label
+    assert "Set B" in label
 
 
 def test_resolve_window_empty_bulk_returns_rolling_label(tmp_path):

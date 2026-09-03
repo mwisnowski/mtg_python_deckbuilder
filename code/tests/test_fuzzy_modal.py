@@ -11,6 +11,9 @@ import requests
 import pytest
 import json
 
+pytestmark = pytest.mark.manual
+
+
 def test_fuzzy_match_confirmation():
     """Test that fuzzy matching returns confirmation_needed items for low confidence matches."""
     print("🔍 Testing fuzzy match confirmation modal backend...")

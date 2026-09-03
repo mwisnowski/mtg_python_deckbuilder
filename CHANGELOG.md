@@ -14,7 +14,7 @@ _Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these
 - New `CSP_UPGRADE_INSECURE_REQUESTS` setting (on by default). Set it to `0` if you serve the app over plain HTTP on a hostname and pages load unstyled.
 
 ### Changed
-_No unreleased changes yet_
+- Dev/CI: audited the test suite; archived a handful of stale one-off tests tied to long-finished migrations/refactors (kept in git history, not deleted), tagged a few HTTP-server-dependent tests as manual-only (excluded from the default run instead of silently skipping every time), and expanded the set of tests that must pass for CI to succeed to include core deckbuilding/tagging regression coverage.
 
 ### Fixed
 - Owned Library: cards with commas in their names (e.g. "Atraxa, Praetors' Voice") can now be removed, and the page keeps working after a removal.

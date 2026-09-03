@@ -1,4 +1,4 @@
-"""Phase D Close-Out Governance Tests
+"""Editorial Metadata Coverage Governance Tests
 
 These tests enforce remaining non-UI editorial guarantees before Phase E.
 

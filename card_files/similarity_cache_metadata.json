@@ -1,0 +1,10 @@
+{
+  "version": "2.0",
+  "total_cards": 31442,
+  "total_entries": 573628,
+  "build_date": "2026-12-13T02:16:59.219558",
+  "last_updated": "2026-12-13T02:27:50.457416",
+  "threshold": 0.8,
+  "min_results": 3,
+  "build_complete": true
+}

@@ -718,7 +718,8 @@ class SpellAdditionMixin:
                         tier2 = remaining_pool.iloc[tier2_indices]
                     else:
                         tier2 = remaining_pool.head(tier2_size)
-                    pool = tier1._append(tier2, ignore_index=True)
+                    import pandas as pd
+                    pool = pd.concat([tier1, tier2], ignore_index=True)
                 else:
                     pool = tier1
                 

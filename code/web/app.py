@@ -260,6 +260,10 @@ def _as_bool(val: str | None, default: bool = False) -> bool:
 SHOW_LOGS = _as_bool(os.getenv("SHOW_LOGS"), False)
 SHOW_SETUP = _as_bool(os.getenv("SHOW_SETUP"), True)
 SHOW_DIAGNOSTICS = _as_bool(os.getenv("SHOW_DIAGNOSTICS"), False)
+# Emit <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"> (default on).
+# Turn off when serving plain HTTP on a hostname (e.g. http://deckbuilder.home.arpa): browsers then
+# request every asset over HTTPS, which nothing serves. (They exempt localhost/127.0.0.1.)
+CSP_UPGRADE_INSECURE_REQUESTS = _as_bool(os.getenv("CSP_UPGRADE_INSECURE_REQUESTS"), True)
 SHOW_COMMANDERS = _as_bool(os.getenv("SHOW_COMMANDERS"), True)
 SHOW_VIRTUALIZE = _as_bool(os.getenv("WEB_VIRTUALIZE"), False)
 CACHE_CARD_IMAGES = _as_bool(os.getenv("CACHE_CARD_IMAGES"), False)
@@ -444,6 +448,7 @@ templates.env.globals.update({
     "show_logs": SHOW_LOGS,
     "show_setup": SHOW_SETUP,
     "show_diagnostics": SHOW_DIAGNOSTICS,
+    "csp_upgrade_insecure_requests": CSP_UPGRADE_INSECURE_REQUESTS,
     "show_commanders": SHOW_COMMANDERS,
     "virtualize": SHOW_VIRTUALIZE,
     "enable_themes": ENABLE_THEMES,

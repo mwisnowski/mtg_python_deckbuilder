@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% if csp_upgrade_insecure_requests is not defined or csp_upgrade_insecure_requests %}
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    {% endif %}
     <title>MTG Deckbuilder</title>
     <script src="https://unpkg.com/htmx.org@1.9.12" onerror="var s=document.createElement('script');s.src='/static/vendor/htmx-1.9.12.min.js';document.head.appendChild(s);"></script>
     <script>

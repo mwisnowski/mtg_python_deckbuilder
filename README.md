@@ -60,6 +60,7 @@ docker run --rm -p 8080:8080 `
   -v "${PWD}/csv_files:/app/csv_files" `
   -v "${PWD}/config:/app/config" `
   -v "${PWD}/owned_cards:/app/owned_cards" `
+  -v "${PWD}/data:/app/data" `
   mwisnowski/mtg-python-deckbuilder:latest
 ```
 Brings up the same web UI using the prebuilt image. All volumes persist on the host.

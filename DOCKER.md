@@ -50,6 +50,7 @@ Virtualized lists and lazy images (opt‑in)
         -v "${PWD}/logs:/app/logs" `
         -v "${PWD}/csv_files:/app/csv_files" `
         -v "${PWD}/owned_cards:/app/owned_cards" `
+        -v "${PWD}/data:/app/data" `
         -v "${PWD}/config:/app/config" `
     -e SHOW_DIAGNOSTICS=1 ` # optional: enables diagnostics tools and overlay
     mwisnowski/mtg-python-deckbuilder:latest `
@@ -61,6 +62,7 @@ Enable internal diagnostics and a read-only logs viewer with environment flags.
 
 - `SHOW_DIAGNOSTICS=1` — adds a Diagnostics nav link and `/diagnostics` tools
 - `SHOW_LOGS=1` — enables `/logs` and `/status/logs?tail=200`
+- `CSP_UPGRADE_INSECURE_REQUESTS=0`: drops the `upgrade-insecure-requests` CSP header; needed when serving plain HTTP on a hostname (for example `http://deckbuilder.home.arpa`), where browsers would otherwise request every asset over HTTPS and the page loads unstyled
 
 Per-face MDFC snapshot (opt-in)
 - `DFC_PER_FACE_SNAPSHOT=1` — write merged MDFC face metadata to `logs/dfc_per_face_snapshot.json`; disable parallel tagging (`WEB_TAG_PARALLEL=0`) if you need the snapshot during setup.
@@ -85,6 +87,7 @@ docker run --rm -p 8080:8080 `
   -v "${PWD}/csv_files:/app/csv_files" `
   -v "${PWD}/config:/app/config" `
   -v "${PWD}/owned_cards:/app/owned_cards" `
+  -v "${PWD}/data:/app/data" `
   mwisnowski/mtg-python-deckbuilder:latest
 ```
 

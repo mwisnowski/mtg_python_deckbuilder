@@ -60,6 +60,7 @@ docker run --rm -p 8080:8080 `
   -v "${PWD}/csv_files:/app/csv_files" `
   -v "${PWD}/config:/app/config" `
   -v "${PWD}/owned_cards:/app/owned_cards" `
+  -v "${PWD}/data:/app/data" `
   mwisnowski/mtg-python-deckbuilder:latest
 ```
 Brings up the same web UI using the prebuilt image. All volumes persist on the host.
@@ -377,6 +378,7 @@ Most defaults are defined in `docker-compose.yml` and documented in `.env.exampl
 | `SHOW_LOGS` | `1` | Enable the logs viewer tile and endpoints. |
 | `SHOW_DIAGNOSTICS` | `1` | Unlock diagnostics views and overlays. |
 | `SHOW_COMMANDERS` | `1` | Enable the commander browser. |
+| `CSP_UPGRADE_INSECURE_REQUESTS` | `1` | Set to `0` when serving plain HTTP on a hostname, so assets are not requested over HTTPS. |
 | `ENABLE_THEMES` | `1` | Keep the theme browser and selector active. |
 | `ENABLE_CUSTOM_THEMES` | `1` | Surface the Additional Themes section in the New Deck modal. |
 | `SHOW_THEME_QUALITY_BADGES` | `1` | Show quality badges in theme catalog (editorial quality score). |

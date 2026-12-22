@@ -1,6 +1,12 @@
 #!/usr/bin/env sh
 set -e
 
+# Download $1 to $2. Written to a temporary name first, so a failed or partial download never
+# leaves an empty or truncated file that later checks would mistake for a complete one.
+fetch() {
+    curl -fsSL --retry 2 --max-time 300 -o "$2.part" "$1" && mv "$2.part" "$2" || { rm -f "$2.part"; return 1; }
+}
+
 # Seed default config files into /app/config if missing (handles first-run with mounted volume)
 seed_defaults() {
     # Ensure base config and data directories exist
@@ -16,8 +22,8 @@ seed_defaults() {
         else
             # Fallback: download from GitHub similarity-cache-data branch
             echo "Downloading similarity cache from GitHub..."
-            wget -q https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/similarity_cache.parquet -O /app/card_files/similarity_cache.parquet 2>/dev/null || echo "Warning: Could not download similarity cache"
-            wget -q https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/similarity_cache_metadata.json -O /app/card_files/similarity_cache_metadata.json 2>/dev/null || true
+            fetch https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/similarity_cache.parquet /app/card_files/similarity_cache.parquet || echo "Warning: Could not download similarity cache"
+            fetch https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/similarity_cache_metadata.json /app/card_files/similarity_cache_metadata.json || true
         fi
     fi
 
@@ -29,7 +35,7 @@ seed_defaults() {
             cp /.defaults/card_files/processed/commander_cards.parquet /app/card_files/processed/ 2>/dev/null || true
         else
             echo "Downloading commander cache from GitHub..."
-            wget -q https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/commander_cards.parquet -O /app/card_files/processed/commander_cards.parquet 2>/dev/null || echo "Warning: Could not download commander cache (will be generated during setup)"
+            fetch https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/commander_cards.parquet /app/card_files/processed/commander_cards.parquet || echo "Warning: Could not download commander cache (will be generated during setup)"
         fi
     fi
 
@@ -40,7 +46,7 @@ seed_defaults() {
             cp /.defaults/card_files/processed/rulings_cache.json /app/card_files/processed/ 2>/dev/null || true
         else
             echo "Downloading rulings cache from GitHub..."
-            wget -q https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/rulings_cache.json -O /app/card_files/processed/rulings_cache.json 2>/dev/null || echo "Warning: Could not download rulings cache (live Scryfall fallback will be used)"
+            fetch https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/rulings_cache.json /app/card_files/processed/rulings_cache.json || echo "Warning: Could not download rulings cache (live Scryfall fallback will be used)"
         fi
     fi
 
@@ -51,7 +57,7 @@ seed_defaults() {
             cp /.defaults/card_files/processed/tokens.parquet /app/card_files/processed/ 2>/dev/null || true
         else
             echo "Downloading token/emblem catalog from GitHub..."
-            wget -q https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/tokens.parquet -O /app/card_files/processed/tokens.parquet 2>/dev/null || echo "Warning: Could not download token/emblem catalog (will be generated during setup)"
+            fetch https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/tokens.parquet /app/card_files/processed/tokens.parquet || echo "Warning: Could not download token/emblem catalog (will be generated during setup)"
         fi
     fi
     if [ ! -f /app/card_files/processed/token_printings.parquet ]; then
@@ -60,7 +66,7 @@ seed_defaults() {
             cp /.defaults/card_files/processed/token_printings.parquet /app/card_files/processed/ 2>/dev/null || true
         else
             echo "Downloading token/emblem printings index from GitHub..."
-            wget -q https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/token_printings.parquet -O /app/card_files/processed/token_printings.parquet 2>/dev/null || echo "Warning: Could not download token/emblem printings index (Choose Printing feature will show no token alternates)"
+            fetch https://raw.githubusercontent.com/mwisnowski/mtg_python_deckbuilder/similarity-cache-data/card_files/processed/token_printings.parquet /app/card_files/processed/token_printings.parquet || echo "Warning: Could not download token/emblem printings index (Choose Printing feature will show no token alternates)"
         fi
     fi
 

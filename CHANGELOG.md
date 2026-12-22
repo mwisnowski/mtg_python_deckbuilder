@@ -8,14 +8,19 @@ This format follows Keep a Changelog principles and aims for Semantic Versioning
 - Link PRs/issues inline when helpful, e.g., (#123) or [#123]. Reference-style links at the bottom are encouraged for readability.
 
 ## [Unreleased]
+_Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
+
 ### Added
-_No unreleased changes yet_
+- New `CSP_UPGRADE_INSECURE_REQUESTS` setting (on by default). Set it to `0` if you serve the app over plain HTTP on a hostname and pages load unstyled.
 
 ### Changed
 _No unreleased changes yet_
 
 ### Fixed
-_No unreleased changes yet_
+- Owned Library: cards with commas in their names (e.g. "Atraxa, Praetors' Voice") can now be removed, and the page keeps working after a removal.
+- Deck building: protection spell selection no longer fails and falls back to the full card pool in Docker images.
+- Docker: missing card data caches now download correctly on startup.
+- Docs: `docker run` examples now keep user accounts when the container is recreated.
 
 ### Removed
 _No unreleased changes yet_

@@ -23,6 +23,8 @@ def ensure_test_environment():
     
     # Set up test-friendly environment variables
     os.environ['ALLOW_MUST_HAVES'] = '1'  # Enable feature for tests
+    # Otherwise routes show the "refresh setup" prompt once local card data is a week old
+    os.environ['WEB_AUTO_REFRESH_DAYS'] = '0'
     
     yield
     

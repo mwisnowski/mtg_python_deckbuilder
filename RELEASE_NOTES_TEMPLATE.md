@@ -1,7 +1,7 @@
 # MTG Python Deckbuilder
 
 ## [Unreleased]
-_Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
+_Thanks to [@scs03004](https://github.com/scs03004) for the new `CSP_UPGRADE_INSECURE_REQUESTS` setting and the Owned Library, protection spell, cache download, and `docker run` fixes ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
 
 ### Added
 - New `CSP_UPGRADE_INSECURE_REQUESTS` setting (on by default). Set it to `0` if you serve the app over plain HTTP on a hostname and pages load unstyled.

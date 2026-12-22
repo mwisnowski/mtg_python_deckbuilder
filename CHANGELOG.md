@@ -8,14 +8,14 @@ This format follows Keep a Changelog principles and aims for Semantic Versioning
 - Link PRs/issues inline when helpful, e.g., (#123) or [#123]. Reference-style links at the bottom are encouraged for readability.
 
 ## [Unreleased]
-_Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
+_Thanks to [@scs03004](https://github.com/scs03004) for the new `CSP_UPGRADE_INSECURE_REQUESTS` setting and the Owned Library, protection spell, cache download, and `docker run` fixes ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
 
 ### Added
 - New `CSP_UPGRADE_INSECURE_REQUESTS` setting (on by default). Set it to `0` if you serve the app over plain HTTP on a hostname and pages load unstyled.
 
 ### Changed
-- Dev/CI: audited the test suite; archived a handful of stale one-off tests tied to long-finished migrations/refactors (kept in git history, not deleted), tagged a few HTTP-server-dependent tests as manual-only (excluded from the default run instead of silently skipping every time), expanded the set of tests that must pass for CI to succeed to include core deckbuilding/tagging regression coverage, and fixed the remaining pre-existing test failures so the full suite passes cleanly.
-- Dev: pinned `pandas` to a version below 3.0 in `requirements.txt`, since the app isn't yet compatible with that release's breaking changes and a fresh install could otherwise pick it up silently.
+- Dev/CI: cleaned up the test suite (archived stale tests, marked tests that need a local server as manual, added core deck building and tagging tests that must pass in CI, fixed known failing tests).
+- Dev: pinned `pandas` below 3.0 so a fresh install doesn't pick up a release the app isn't compatible with yet.
 
 ### Fixed
 - Owned Library: cards with commas in their names (e.g. "Atraxa, Praetors' Voice") can now be removed, and the page keeps working after a removal.

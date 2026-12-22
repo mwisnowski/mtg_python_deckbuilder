@@ -23,6 +23,22 @@ The test suite lives in `code/tests/`. All tests use **pytest** and run against 
 
 ---
 
+## Test Tiers
+
+| Tier | What it is | In CI |
+|---|---|---|
+| 1. Gating | Small, fast, deterministic tests of core behavior, listed by name in a workflow step | Blocks the build |
+| 2. Default | Everything else collected by `pytest -q` | Reported in the job summary; does not block |
+| 3. Manual | Marked `@pytest.mark.manual`; needs a local server on `localhost:8080` | Never run |
+
+- A green CI run does not mean Tier 2 passed. Check the job summary.
+- To make a test gating, add it to the "Core regression tests" step in `.github/workflows/ci.yml`.
+- Run Tier 3 with the app already running: `.venv/Scripts/python.exe -m pytest -m manual`
+- Stale tests go to `code/tests/archive/` (not collected). See its README to restore one.
+- Add new coverage to an existing `*_comprehensive.py` file when the topic matches.
+
+---
+
 ## Test File Naming
 
 Name test files by the **functionality they test**, not by milestone or ticket:
@@ -226,7 +242,8 @@ See `code/tests/test_error_handling.py` for complete examples.
 ### `conftest.py` globals
 
 `code/tests/conftest.py` provides:
-- `ensure_test_environment` (autouse) — sets `ALLOW_MUST_HAVES=1` and restores env after each test
+- `ensure_test_environment` (autouse) — sets `ALLOW_MUST_HAVES=1` and `WEB_AUTO_REFRESH_DAYS=0` (so old local card data doesn't trigger the setup prompt), then restores env after each test
+- `_protect_theme_list_json` (autouse) — restores `config/themes/theme_list.json` and `config/themes/catalog/*.yml` if a test rebuilds them in place
 
 ### Test data
 

@@ -21,6 +21,7 @@ services:
       SHOW_SETUP: "1"               # 1=show Setup/Tagging card; 0=hide (still runs if WEB_AUTO_SETUP=1)
       SHOW_DIAGNOSTICS: "1"         # 1=enable /diagnostics & /diagnostics/perf; 0=hide
       SHOW_COMMANDERS: "1"          # 1=show Commanders browser/pages
+      # CSP_UPGRADE_INSECURE_REQUESTS: "0"  # 0=allow plain HTTP on a hostname (fixes unstyled pages); default 1
       ENABLE_PWA: "0"               # 1=serve manifest/service worker (experimental)
       ENABLE_THEMES: "1"            # 1=expose theme selector; 0=hide (THEME still applied)
       ENABLE_CUSTOM_THEMES: "1"     # 1=expose Additional Themes panel for user-supplied tags

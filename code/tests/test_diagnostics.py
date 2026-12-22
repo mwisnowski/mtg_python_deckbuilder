@@ -29,6 +29,18 @@ def load_app_with_env(**env: str) -> types.ModuleType:
     return app_module
 
 
+def _login_as_admin(client, monkeypatch):
+    """Authenticate *client* as the synthetic admin user via env-based credentials."""
+    monkeypatch.setenv("ADMIN_USERNAME", "test_admin")
+    monkeypatch.setenv("ADMIN_PASSWORD", "test_admin_pw")
+    r = client.post(
+        "/auth/login",
+        data={"login": "test_admin", "password": "test_admin_pw"},
+        follow_redirects=False,
+    )
+    assert r.status_code == 303
+
+
 def test_healthz_ok_and_request_id_header():
     app_module = load_app_with_env()
     client = TestClient(app_module.app)
@@ -51,9 +63,10 @@ def test_404_renders_html_when_accept_html():
     assert r.headers.get("X-Request-ID")
 
 
-def test_htmx_http_exception_returns_json_with_request_id():
+def test_htmx_http_exception_returns_json_with_request_id(monkeypatch):
     app_module = load_app_with_env(SHOW_DIAGNOSTICS="1")
     client = TestClient(app_module.app)
+    _login_as_admin(client, monkeypatch)
     r = client.get("/diagnostics/trigger-error", headers={"HX-Request": "true"})
     assert r.status_code == 418
     data = r.json()
@@ -63,10 +76,11 @@ def test_htmx_http_exception_returns_json_with_request_id():
     assert r.headers.get("X-Request-ID")
 
 
-def test_unhandled_exception_returns_500_json_with_request_id():
+def test_unhandled_exception_returns_500_json_with_request_id(monkeypatch):
     app_module = load_app_with_env(SHOW_DIAGNOSTICS="1")
     # Configure client to not re-raise server exceptions so we can assert the 500 response
     client = TestClient(app_module.app, raise_server_exceptions=False)
+    _login_as_admin(client, monkeypatch)
     r = client.get("/diagnostics/trigger-error?kind=unhandled", headers={"HX-Request": "true"})
     assert r.status_code == 500
     data = r.json()
@@ -184,6 +198,7 @@ def test_diagnostics_page_gated_and_visible(monkeypatch):
     monkeypatch.setenv("SHOW_DIAGNOSTICS", "1")
     importlib.reload(app_module)
     client2 = TestClient(app_module.app)
+    _login_as_admin(client2, monkeypatch)
     r2 = client2.get("/diagnostics")
     assert r2.status_code == 200
     body = r2.text

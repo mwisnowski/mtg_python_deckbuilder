@@ -7,6 +7,9 @@ import requests
 import pytest
 # removed unused import re
 
+pytestmark = pytest.mark.manual
+
+
 def test_web_form_exclude():
     """Test that the web form properly handles exclude cards"""
     

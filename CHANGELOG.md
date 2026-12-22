@@ -8,19 +8,22 @@ This format follows Keep a Changelog principles and aims for Semantic Versioning
 - Link PRs/issues inline when helpful, e.g., (#123) or [#123]. Reference-style links at the bottom are encouraged for readability.
 
 ## [Unreleased]
-_Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
+_Thanks to [@scs03004](https://github.com/scs03004) for the new `CSP_UPGRADE_INSECURE_REQUESTS` setting and the Owned Library, protection spell, cache download, and `docker run` fixes ([#109](https://github.com/mwisnowski/mtg_python_deckbuilder/pull/109))._
 
 ### Added
 - New `CSP_UPGRADE_INSECURE_REQUESTS` setting (on by default). Set it to `0` if you serve the app over plain HTTP on a hostname and pages load unstyled.
 
 ### Changed
-_No unreleased changes yet_
+- Dev/CI: cleaned up the test suite (archived stale tests, marked tests that need a local server as manual, added core deck building and tagging tests that must pass in CI, fixed known failing tests).
+- Dev: pinned `pandas` below 3.0 so a fresh install doesn't pick up a release the app isn't compatible with yet.
 
 ### Fixed
 - Owned Library: cards with commas in their names (e.g. "Atraxa, Praetors' Voice") can now be removed, and the page keeps working after a removal.
 - Deck building: protection spell selection no longer fails and falls back to the full card pool in Docker images.
 - Docker: missing card data caches now download correctly on startup.
 - Docs: `docker run` examples now keep user accounts when the container is recreated.
+- Decks: viewing another user's private deck now consistently returns the same "not found" response as a truly missing deck, instead of a different error that could hint the deck exists.
+- Deck Import: merging two partner commanders' color identity/theme tags during import could raise an error on newer pandas versions, breaking the import entirely.
 
 ### Removed
 _No unreleased changes yet_

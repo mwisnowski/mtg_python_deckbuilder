@@ -289,11 +289,13 @@ def test_index_page_shows_other_users_public_decks(client, tmp_path):
     assert 'id="deck-personal-only"' in resp.text
 
 
-def test_index_page_hides_personal_only_toggle_when_no_public_decks(client):
+def test_index_page_shows_personal_only_toggle_when_no_public_decks(client):
+    """The 'Personal only' checkbox is a plain client-side (localStorage) filter
+    and renders unconditionally, regardless of whether any public decks exist."""
     _register(client, "pub5", "pub5@example.com")
     resp = client.get("/decks/")
     assert resp.status_code == 200
-    assert 'id="deck-personal-only"' not in resp.text
+    assert 'id="deck-personal-only"' in resp.text
 
 
 def test_index_page_omits_own_decks_from_other_users_section(client, tmp_path):

@@ -761,9 +761,9 @@ async def decks_view_by_username(request: Request, username: str, deck_name: str
         )
     if not _check_deck_access(request, owner_user_id, deck_name):
         return templates.TemplateResponse(
-            "decks/private_notice.html",
-            {"request": request},
-            status_code=403,
+            "decks/index.html",
+            {"request": request, "sections": _index_sections(uid), "error": "Deck not found."},
+            status_code=404,
         )
     is_owner = (owner_user_id == uid) and uid != "guest"
     return _render_deck_view(

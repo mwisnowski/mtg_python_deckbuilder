@@ -25,7 +25,19 @@ def load_app_with_env(**env: str) -> types.ModuleType:
     return app_module
 
 
-def test_home_actions_show_all_enabled_buttons():
+def _login_as_admin(client, monkeypatch):
+    """Authenticate *client* as the synthetic admin user via env-based credentials."""
+    monkeypatch.setenv("ADMIN_USERNAME", "test_admin")
+    monkeypatch.setenv("ADMIN_PASSWORD", "test_admin_pw")
+    r = client.post(
+        "/auth/login",
+        data={"login": "test_admin", "password": "test_admin_pw"},
+        follow_redirects=False,
+    )
+    assert r.status_code == 303
+
+
+def test_home_actions_show_all_enabled_buttons(monkeypatch):
     app_module = load_app_with_env(
         SHOW_LOGS="1",
         SHOW_DIAGNOSTICS="1",
@@ -34,6 +46,7 @@ def test_home_actions_show_all_enabled_buttons():
         RANDOM_UI="1",
     )
     client = TestClient(app_module.app)
+    _login_as_admin(client, monkeypatch)
     response = client.get("/")
     body = response.text
     assert 'href="/setup"' in body

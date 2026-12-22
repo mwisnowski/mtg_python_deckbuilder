@@ -35,9 +35,18 @@ jobs:
         run: |
           python -m code.headless_runner --commander "Aang, Airbending Master" --dry-run
 
-      - name: Tests
+      - name: Restore committed theme catalog
+        # First-run setup in the smoke test rebuilds theme_list.json without example cards
         run: |
-          python -m pytest -q || true
+          git checkout -- config/themes/theme_list.json
+
+      - name: Tests (informational; failures/skips reported, does not fail the build yet)
+        run: |
+          python -m pytest -q --tb=no -rfs 2>&1 | tee pytest_full_output.txt || true
+          echo '### Full test suite summary (informational, see roadmap_41_test_suite_audit.md)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 40 pytest_full_output.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Theme catalog validation (non-strict)
         run: |
@@ -57,3 +66,7 @@ jobs:
           RANDOM_MODES: "1"
         run: |
           python -m pytest -q code/tests/test_random_determinism_comprehensive.py code/tests/test_random_api_comprehensive.py code/tests/test_seeded_builder_minimal.py code/tests/test_builder_rng_seeded_stream.py
+
+      - name: Core regression tests (blocking)
+        run: |
+          python -m pytest -q code/tests/test_bracket_policy_applier.py code/tests/test_replace_and_locks_flow.py code/tests/test_summary_utils.py code/tests/test_data_loader.py code/tests/test_tag_index.py code/tests/test_tag_loader.py code/tests/test_all_cards_loader.py code/tests/test_card_aggregator.py code/tests/test_sampling_unit.py

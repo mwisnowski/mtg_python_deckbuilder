@@ -8,6 +8,9 @@ import requests
 import json
 import pytest
 
+pytestmark = pytest.mark.manual
+
+
 def test_validation_with_empty_commander():
     """Test validation without commander to see basic fuzzy logic."""
     print("🔍 Testing validation endpoint with empty commander...")

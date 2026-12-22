@@ -537,9 +537,10 @@ deck_files/           Generated deck exports (CSV/TXT/JSON)
    ```
 4. Run tests (prefer targeted files, no wildcards):
    ```powershell
-   C:/Users/Matt/mtg_python/mtg_python_deckbuilder/.venv/Scripts/python.exe -m pytest -q code/tests/test_random_determinism.py code/tests/test_permalinks_and_locks.py
+   C:/Users/Matt/mtg_python/mtg_python_deckbuilder/.venv/Scripts/python.exe -m pytest -q code/tests/test_random_determinism_comprehensive.py code/tests/test_replace_and_locks_flow.py
    ```
    Use `tasks.json` entries such as `pytest-fast-random` or `pytest-fast-locks` for quick feedback.
+   Tests that need a local server on `localhost:8080` are skipped by default; start the app, then run `pytest -m manual` (worth doing before a UI release). See the [testing guide](docs/web_backend/testing.md) for test tiers.
 5. Linting and type checks follow `pyproject.toml` / `mypy.ini` defaults. Keep changes minimal and well-typed.
 
 When adding features, favor the web UI first, keep public builder APIs stable, and update documentation (CHANGELOG → RELEASE_NOTES_TEMPLATE → DOCKER → README) in that order.

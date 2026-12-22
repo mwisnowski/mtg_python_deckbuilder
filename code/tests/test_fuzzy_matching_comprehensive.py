@@ -90,6 +90,7 @@ def test_exact_match_direct():
 # These tests validate improved fuzzy matching via HTTP endpoint
 
 
+@pytest.mark.manual
 @pytest.mark.parametrize(
     "input_text,description",
     [
@@ -135,6 +136,7 @@ def test_improved_fuzzy(input_text: str, description: str):
 # These tests validate final fuzzy matching implementation and modal styling
 
 
+@pytest.mark.manual
 @pytest.mark.parametrize(
     "input_text,description",
     [
@@ -180,6 +182,7 @@ def test_final_fuzzy(input_text: str, description: str):
 # These tests focus on specific cases that were previously problematic
 
 
+@pytest.mark.manual
 @pytest.mark.parametrize(
     "input_text,description",
     [

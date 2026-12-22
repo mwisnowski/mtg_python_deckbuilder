@@ -35,6 +35,11 @@ jobs:
         run: |
           python -m code.headless_runner --commander "Aang, Airbending Master" --dry-run
 
+      - name: Restore committed theme catalog
+        # First-run setup in the smoke test rebuilds theme_list.json without example cards
+        run: |
+          git checkout -- config/themes/theme_list.json
+
       - name: Tests (informational; failures/skips reported, does not fail the build yet)
         run: |
           python -m pytest -q --tb=no -rfs 2>&1 | tee pytest_full_output.txt || true

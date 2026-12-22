@@ -8,6 +8,7 @@ _Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these
 
 ### Changed
 - Dev/CI: cleaned up the automated test suite (archived stale tests, marked local-server-only tests as manual, expanded what CI checks before passing, fixed the last few failing tests).
+- Dev: pinned `pandas` below version 3.0 to avoid silently picking up a breaking release on a fresh install.
 
 ### Fixed
 - Owned Library: cards with commas in their names (e.g. "Atraxa, Praetors' Voice") can now be removed, and the page keeps working after a removal.
@@ -15,6 +16,7 @@ _Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these
 - Docker: missing card data caches now download correctly on startup.
 - Docs: `docker run` examples now keep user accounts when the container is recreated.
 - Decks: viewing another user's private deck now consistently returns the same "not found" response as a truly missing deck, instead of a different error that could hint the deck exists.
+- Deck Import: merging two partner commanders' color identity/theme tags during import could raise an error on newer pandas versions, breaking the import entirely.
 
 ### Removed
 _No unreleased changes yet_

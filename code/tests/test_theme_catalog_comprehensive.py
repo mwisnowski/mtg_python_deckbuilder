@@ -71,6 +71,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOG_JSON_PATH = Path('config/themes/theme_list.json')
 VALIDATE_SCRIPT = ROOT / 'code' / 'scripts' / 'validate_theme_catalog.py'
 BUILD_SCRIPT = ROOT / 'code' / 'scripts' / 'build_theme_catalog.py'
+EXPORT_SCRIPT = ROOT / 'code' / 'scripts' / 'export_themes_to_yaml.py'
 OUTPUT_JSON = ROOT / 'config' / 'themes' / 'theme_list.json'
 CATALOG_DIR = ROOT / 'config' / 'themes' / 'catalog'
 
@@ -110,6 +111,18 @@ def ensure_catalog() -> None:
     if not OUTPUT_JSON.exists():
         rc, out, err = _run([sys.executable, str(BUILD_SCRIPT)])
         assert rc == 0, f"build failed: {err or out}"
+    # config/themes/catalog/*.yml is gitignored (local-only Phase A output), so a fresh
+    # checkout (e.g. CI) won't have it. Other tests' fixtures (e.g. editorial_test_utils.py's
+    # lightweight sample) can also leave a handful of unrelated files here, so compare
+    # against theme_list.json's theme count rather than just "any file exists".
+    try:
+        theme_count = len(json.loads(OUTPUT_JSON.read_text(encoding='utf-8')).get('themes', []))
+    except Exception:
+        theme_count = 0
+    existing = list(CATALOG_DIR.glob('*.yml')) if CATALOG_DIR.exists() else []
+    if len(existing) < theme_count:
+        rc, out, err = _run([sys.executable, str(EXPORT_SCRIPT), '--force'])
+        assert rc == 0, f"yaml export failed: {err or out}"
 
 
 def run_builder() -> None:
@@ -933,6 +946,7 @@ def test_yaml_export_count_present() -> None:
     Threshold heuristic: Expect at least 25 YAML files (themes) which is far below the real count
     but above zero / trivial to catch regressions.
     """
+    ensure_catalog()
     _run_merge_build()
     assert CATALOG_DIR.exists(), f"catalog dir missing: {CATALOG_DIR}"
     yaml_files = list(CATALOG_DIR.glob('*.yml'))

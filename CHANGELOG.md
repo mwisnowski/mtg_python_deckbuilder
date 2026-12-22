@@ -15,6 +15,7 @@ _Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these
 
 ### Changed
 - Dev/CI: audited the test suite; archived a handful of stale one-off tests tied to long-finished migrations/refactors (kept in git history, not deleted), tagged a few HTTP-server-dependent tests as manual-only (excluded from the default run instead of silently skipping every time), expanded the set of tests that must pass for CI to succeed to include core deckbuilding/tagging regression coverage, and fixed the remaining pre-existing test failures so the full suite passes cleanly.
+- Dev: pinned `pandas` to a version below 3.0 in `requirements.txt`, since the app isn't yet compatible with that release's breaking changes and a fresh install could otherwise pick it up silently.
 
 ### Fixed
 - Owned Library: cards with commas in their names (e.g. "Atraxa, Praetors' Voice") can now be removed, and the page keeps working after a removal.
@@ -22,6 +23,7 @@ _Thanks to [@scs03004](https://github.com/scs03004) for finding and fixing these
 - Docker: missing card data caches now download correctly on startup.
 - Docs: `docker run` examples now keep user accounts when the container is recreated.
 - Decks: viewing another user's private deck now consistently returns the same "not found" response as a truly missing deck, instead of a different error that could hint the deck exists.
+- Deck Import: merging two partner commanders' color identity/theme tags during import could raise an error on newer pandas versions, breaking the import entirely.
 
 ### Removed
 _No unreleased changes yet_

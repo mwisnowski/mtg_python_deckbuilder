@@ -483,15 +483,19 @@ def _merge_commander_rows(row1: pd.Series, row2: pd.Series) -> pd.Series:
     """Merge two partner commander rows into a synthetic combined row."""
     merged = row1.copy()
     # Combine names
-    merged["name"] = f"{row1.get('name', '')} + {row2.get('name', '')}"
+    merged.at["name"] = f"{row1.get('name', '')} + {row2.get('name', '')}"
     # Union colorIdentity (normalise to sorted list of unique colour letters)
     ci1 = _parse_tags(row1.get("colorIdentity"))
     ci2 = _parse_tags(row2.get("colorIdentity"))
-    merged["colorIdentity"] = sorted(set(ci1) | set(ci2))
+    # .at[] (not []) avoids ambiguity when replacing an existing list-valued cell
+    # with a differently-sized list (pandas can otherwise mistake this for a
+    # positional/broadcast assignment and raise "Length of indexer and values
+    # mismatch").
+    merged.at["colorIdentity"] = sorted(set(ci1) | set(ci2))
     # Union themeTags
     tt1 = _parse_tags(row1.get("themeTags"))
     tt2 = _parse_tags(row2.get("themeTags"))
-    merged["themeTags"] = sorted(set(tt1) | set(tt2))
+    merged.at["themeTags"] = sorted(set(tt1) | set(tt2))
     return merged
 
 
